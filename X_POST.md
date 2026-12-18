@@ -1,6 +1,6 @@
 # ShieldLink — X post (copy-ready, posting = user's step)
 
-Replace `[APP_LINK]` and `[CODE_LINK]` after the app/codebase are published.
+Replace `https://onefine8.github.io/shieldlink-bnb/` and `https://github.com/Onefine8/shieldlink-bnb` after the app/codebase are published.
 Keep the post public at least until judging ends (22 Jan 2027).
 
 ## Main post (single post version)
@@ -12,8 +12,8 @@ Meet ShieldLink 🛡️ — private payment links for BNB Chain, powered by the 
 
 Built for the @BNBChain Privacy Hackathon, AnomaPay track: "Onchain Privacy Made Easy".
 
-Try it: [APP_LINK]
-Code: [CODE_LINK]
+Try it: https://onefine8.github.io/shieldlink-bnb/
+Code: https://github.com/Onefine8/shieldlink-bnb
 
 #BNBChain #AnomaPay #Privacy
 ```
@@ -53,8 +53,8 @@ Under the hood it mirrors AnomaPay's real flow on BNB Smart Chain:
 ```
 Private ≠ unprovable. ShieldLink generates a selective-disclosure receipt: prove one payment for accounting/disputes without revealing addresses, balances or history.
 
-Try it: [APP_LINK]
-Code: [CODE_LINK]
+Try it: https://onefine8.github.io/shieldlink-bnb/
+Code: https://github.com/Onefine8/shieldlink-bnb
 #BNBChain #AnomaPay #Privacy
 ```
 

@@ -1,0 +1,15 @@
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene0.png'
+duration 8
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene1.png'
+duration 14
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene2.png'
+duration 14
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene3.png'
+duration 18
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene4.png'
+duration 16
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene5.png'
+duration 14
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene6.png'
+duration 10
+file '/home/hatch/workspace/bugbounty/contests-20261218/bnb-anomapay/pitch/scene6.png'
