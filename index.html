@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShieldLink — Private payment links on BNB Chain, made easy</title>
+<meta name="description" content="Create a private payment link, see exactly what the public can and cannot see, and share a selective-disclosure receipt. Built for the AnomaPay track, BNB Chain Privacy Hackathon.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">BNB Chain Privacy Hackathon · AnomaPay track · “Onchain Privacy Made Easy”</p>
+  <h1>ShieldLink</h1>
+  <p class="tagline">Private payment links for freelancers &amp; creators on BNB Chain —<br>
+  with a <strong>Privacy X-Ray</strong> that shows, before you pay, exactly what the public sees and what stays hidden.</p>
+  <p class="honest">Interactive prototype / simulation of the AnomaPay shielded-pool flow (Mint → Transfer → Burn).
+  No real funds move here. Production version routes the payment through AnomaPay on BNB Smart Chain.</p>
+</header>
+
+<main>
+  <!-- 1. Create link -->
+  <section class="card" id="create">
+    <h2>1 · Create a private payment link</h2>
+    <p class="muted">You are a freelancer or creator. Instead of posting your wallet address — which exposes your whole
+    balance and history to anyone — you share one link for one payment.</p>
+    <form id="linkForm">
+      <label>Your display name <input id="fName" required maxlength="40" placeholder="e.g. Rani — illustrator" value="Rani — illustrator"></label>
+      <label>Amount <input id="fAmount" required type="number" min="0.01" step="0.01" value="150"></label>
+      <label>Token
+        <select id="fToken"><option>USDT</option><option>USDC</option></select>
+      </label>
+      <label>What is it for? <input id="fNote" maxlength="80" placeholder="e.g. Logo design, invoice #12" value="Logo design, invoice #12"></label>
+      <button type="submit">Generate private payment link</button>
+    </form>
+    <div id="linkOut" class="hidden">
+      <p><strong>Your link</strong> (share it anywhere — it contains no wallet address):</p>
+      <div class="row"><input id="linkText" readonly><button id="copyLink" type="button">Copy</button></div>
+      <p class="muted" id="copyMsg"></p>
+    </div>
+  </section>
+
+  <!-- 2. Pay (also shown when opening a shared link) -->
+  <section class="card" id="pay">
+    <h2>2 · Pay — and X-Ray what the public sees</h2>
+    <div id="requestCard" class="request hidden"></div>
+    <p class="muted" id="noRequest">Generate a link above, or open a shared ShieldLink link, and the payment request appears here.</p>
+
+    <div class="toggle" role="tablist" aria-label="Payment mode">
+      <button id="modeTransparent" type="button">😬 Transparent transfer</button>
+      <button id="modeShielded" type="button" class="active">🛡️ Shielded via AnomaPay</button>
+    </div>
+
+    <table id="xray">
+      <thead><tr><th>What an outside observer learns</th><th id="xrayMode">Shielded via AnomaPay</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="score">Privacy score: <strong id="privacyScore">—</strong></p>
+
+    <button id="simulateBtn" type="button" disabled>Simulate this payment</button>
+    <ol id="steps" class="steps"></ol>
+  </section>
+
+  <!-- 3. Receipt -->
+  <section class="card hidden" id="receiptCard">
+    <h2>3 · Selective-disclosure receipt</h2>
+    <p class="muted">Private does not mean unprovable. The payer can prove <em>this one payment</em> happened —
+    for accounting, taxes, or a dispute — without revealing their balance or history.</p>
+    <pre id="receipt"></pre>
+    <div class="row">
+      <button id="copyReceipt" type="button">Copy receipt JSON</button>
+      <button id="downloadReceipt" type="button">Download receipt</button>
+    </div>
+    <p class="muted" id="receiptMsg"></p>
+  </section>
+
+  <!-- 4. Learn -->
+  <section class="card">
+    <h2>How AnomaPay privacy works, in 30 seconds</h2>
+    <div class="grid">
+      <div><h3>🪙 Mint (shield)</h3><p>Deposit ERC-20 tokens from your BNB Chain wallet into the AnomaPay shielded pool. The pool total is public; who owns what inside it is not.</p></div>
+      <div><h3>🔒 Transfer (private send)</h3><p>Send shielded-to-shielded. Neither the amount nor the parties are visible on-chain — only the two people involved can see it.</p></div>
+      <div><h3>🏦 Burn (unshield)</h3><p>Withdraw back to a normal EVM wallet whenever you want. Gas can be paid in the token you are sending — no separate gas token juggling.</p></div>
+    </div>
+    <p class="muted">AnomaPay is live on BNB Smart Chain (plus Ethereum, Arbitrum, Monad, Stable) supporting USDC, USDT and more — see
+    <a href="https://docs.anoma.net/anoma-pay-introduction">docs.anoma.net</a> and <a href="https://anomapay.app/">anomapay.app</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>ShieldLink — prototype for the AnomaPay track (“Onchain Privacy Made Easy”, $10,000) of the
+  <a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">BNB Chain Privacy Hackathon</a>.
+  Simulation only; no real funds, no wallet connection, nothing is sent anywhere.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
